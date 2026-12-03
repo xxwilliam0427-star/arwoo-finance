@@ -1,3 +1,16 @@
+# Arwoo财务 · Windows 本地版
+
+新版位于 [native/](native/)，基于 ezBookkeeping 2.2.0，包含原生网页、资金池、市值估值、飞书收图、本地 OCR 和人工核对入账。
+
+1. 在 Windows x64 下载并完整解压仓库，双击 [native/START-NATIVE-NO-NODE.bat](native/START-NATIVE-NO-NODE.bat)。保留控制台窗口。
+2. 用常用浏览器打开 [本地账本](http://127.0.0.1:18888/desktop)。首次打开自动建本地身份。同一浏览器配置文件、站点地址和原生数据库配套使用。
+3. 体验模拟数据时，在独立浏览器配置文件里打开 [模拟账本](http://127.0.0.1:18888/desktop?demo=1)。正式导入使用单独的空白账本。
+4. 需要收图时，再双击 [native/START-INBOX.bat](native/START-INBOX.bat)，使用系统 Node.js 或已安装的 Codex Node 运行时。顶部收件箱图标打开「飞书收图」，可先用模拟小票测试。Windows OCR 可离线运行；高精度 OCR 可使用 [RapidOCR 安装脚本](native/legacy/tools/安装识别引擎.bat)。启用真实飞书机器人前，还需在收图服务使用的 Python 环境中安装 lark-oapi。
+
+**旧账迁移先看 [迁移交接](native/MIGRATION.md)。** 旧版运行文件仍在仓库根目录，下面保留旧版说明，方便导出原始 JSON。
+
+---
+
 # Arwoo 财务助手
 
 一个纯本地运行的个人财务助手：三大账户池 + 分板块报表。不需要联网、不需要安装依赖、不需要账号。

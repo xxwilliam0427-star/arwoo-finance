@@ -1,0 +1,4 @@
+# Keep browser module fingerprints and original Windows scripts byte-stable.
+/native/ez/public/** -text
+/native/ez/ezbookkeeping.exe binary
+/native/**/*.bat text eol=crlf
