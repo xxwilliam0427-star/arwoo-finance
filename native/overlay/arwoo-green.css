@@ -54,3 +54,39 @@
 
 .layout-navbar .top-navigation-button.v-btn--active{color:#2c3835!important;background:#c3bdac}.layout-navbar .add-transaction-button{background:#afa791!important;color:#23332d!important}
 #ar-inbox .ri-primary{background:#384c44;color:#f5f2e8;border-color:#718277}.v-theme--dark #ar-inbox .ri-primary{background:#c3bdac;color:#24342d;border-color:#c3bdac}
+/* Mint glass uses a shared backdrop so adjacent cards pick up different tints. */
+.v-theme--light,.v-theme--default,:root{
+  --v-theme-background:232,242,235!important;--v-theme-surface:244,250,246!important;--v-theme-primary:42,83,65!important;--v-theme-on-primary:250,255,252!important;
+  --v-theme-on-background:25,45,36!important;--v-theme-on-surface:27,48,39!important;--ebk-surface:242,249,244;--ebk-surface-muted:228,239,231;--ebk-surface-raised:247,251,248;
+  --glass-sky:radial-gradient(ellipse at 94% 12%,#a0c7b3 0,transparent 47%),radial-gradient(ellipse at 10% 64%,#ccdfce 0,transparent 51%),linear-gradient(125deg,#f3f7f2,#e3efe7 56%,#eaf4ed);
+  --glass-pane:linear-gradient(117deg,rgba(255,255,255,.78),rgba(249,255,250,.48) 48%,rgba(229,245,235,.67));
+  --glass-edge:rgba(255,255,255,.86);--glass-shadow:0 9px 23px -13px #254c3b55,0 1px 2px #294e3821,inset 0 1px 0 #ffffffbd;
+}
+.v-theme--dark,html.dark{
+  --v-theme-background:23,39,32!important;--v-theme-surface:40,62,51!important;--v-theme-primary:167,213,186!important;--v-theme-on-primary:20,47,33!important;
+  --v-theme-on-background:229,242,232!important;--v-theme-on-surface:230,243,233!important;--ebk-surface:38,58,47;--ebk-surface-muted:30,47,39;--ebk-surface-raised:53,76,63;
+  --glass-sky:radial-gradient(ellipse at 92% 10%,#416650,transparent 49%),radial-gradient(ellipse at 8% 68%,#304c40,transparent 54%),linear-gradient(130deg,#192a22,#18261f);
+  --glass-pane:linear-gradient(118deg,rgba(62,87,72,.83),rgba(40,61,51,.68) 55%,rgba(48,74,59,.76));
+  --glass-edge:rgba(194,230,205,.21);--glass-shadow:0 11px 25px -15px #09171099,inset 0 1px 0 #d2eed226;
+}
+.v-application,.framework7-root .page{background:var(--glass-sky) fixed!important}
+.v-application .v-card:not(.v-card--variant-outlined),.v-overlay-container .v-card,#ar-inbox,.framework7-root .card{
+  background:var(--glass-pane)!important;border:1px solid var(--glass-edge);border-radius:16px;
+  box-shadow:var(--glass-shadow)!important;backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);
+}
+.v-overlay-container .v-card{background:linear-gradient(rgb(var(--v-theme-surface),.9),rgb(var(--v-theme-surface),.94))!important}
+.layout-navbar .navbar-content-container{background:transparent!important;color:rgb(var(--v-theme-on-surface))!important}
+.layout-navbar.navbar-blur{background:rgba(var(--v-theme-surface),.64);border-color:var(--glass-edge)}
+.layout-navbar .top-navigation-button,.layout-navbar h1{color:rgb(var(--v-theme-on-surface))!important}
+.layout-navbar .top-navigation-button.v-btn--active,.layout-navbar .add-transaction-button{color:#f1faf3!important;background:#283f34!important}
+.v-application .v-card.asset-summary-widget:not(.arwoo-pool-card){
+  background:radial-gradient(ellipse at 76% 0%,#416350c9,transparent 65%),linear-gradient(112deg,#192621f5,#263c31ef 55%,#192821f2)!important;
+  --v-theme-on-surface:237,248,239!important;--v-theme-primary:180,225,197!important;--ebk-border:199,231,209;color:#eef8f0;border-color:#81a18c99;
+}
+.asset-summary-widget:not(.arwoo-pool-card) .v-avatar{color:#a6d9b9!important}
+#ar-inbox{--ri-accent:#2f6149;--ri-muted:#506b5c;--ri-line:#adc6b7;--ri-canvas:#e4f0e7b8;--ri-card:#f4faf5eb;color:#203a2c}
+.v-theme--dark #ar-inbox{--ri-accent:#afd4b9;--ri-muted:#bacfc1;--ri-line:#557060;--ri-canvas:#20352bd4;--ri-card:#334c3eee;color:#e8f4ea}
+#ar-inbox .ri-primary{background:#2c4939;color:#f6fff8}.v-theme--dark #ar-inbox .ri-primary{background:#b0d9bc;color:#172d20}
+#ar-inbox .ri-layout,.ri-preview{background:var(--glass-pane);border-color:var(--glass-edge);box-shadow:var(--glass-shadow)}
+@media(prefers-reduced-transparency:reduce){.v-application .v-card,.v-overlay-container .v-card,#ar-inbox,.framework7-root .card{backdrop-filter:none;background-color:rgb(var(--v-theme-surface))!important}}
+.v-application .layout-wrapper{background:transparent!important}

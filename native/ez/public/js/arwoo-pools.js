@@ -13,7 +13,7 @@ async function state(){
 }
 function money(n,c='CNY'){return new Intl.NumberFormat('zh-CN',{style:'currency',currency:c}).format(Number(n)/100)}
 async function inbox(host){
-  const [{openInbox},ledger]=await Promise.all([import('./arwoo-inbox.js?v=60aa19fc3904'),state()]);
+  const [{openInbox},ledger]=await Promise.all([import('./arwoo-inbox.js?v=1b3d4f50658d'),state()]);
   if(host.isConnected)await openInbox(host,ledger,api);
 }
 export async function accountAction(kind){
