@@ -1,4 +1,4 @@
-# Arwoo 记账 · Windows 本地版
+# Arwoo财务 · Windows 本地版
 
 新版位于 [native/](native/)，基于 ezBookkeeping 2.2.0，包含原生网页、资金池、市值估值、飞书收图、本地 OCR 和人工核对入账。
 

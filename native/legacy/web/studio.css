@@ -208,3 +208,5 @@ input:focus, select:focus, textarea:focus { border-color: #9d85e9; box-shadow: 0
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+:root{--bg:#afa791;--card:#eae7dc;--ink:#2c3835;--ink-2:#384c44;--accent:#384c44;--accent-soft:#dad6c7;--purple:#52695d}.topbar{background:#384c44;color:#eeeade;border-color:#2c3835}.topbar .tab,.topbar .brand-sub,.topbar .nav-caption{color:#dedacb}.topbar .tab.active,.topbar .tab:hover{background:#c3bdac;color:#2c3835}.topbar .logo,.btn.primary{background:#384c44;color:#f3efe5}.workspace-header{background:#c3bdac}.sidebar-note{background:#c3bdac;color:#2c3835}
