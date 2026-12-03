@@ -39,7 +39,7 @@ async function start(){
   if(/^#\/(login|signup|register)(\/|$|\?)/.test(location.hash))history.replaceState(null,'',location.pathname);
   await navigator.locks.request('arwoo-category-setup',async()=>{const {configureCategories}=await import('./arwoo-categories.js?v=0cf5be43a17c');await configureCategories()});
   if(new URLSearchParams(location.search).has('demo'))await navigator.locks.request('arwoo-demo',async()=>{const {seedDemo}=await import('./arwoo-demo.js?v=69ae67ebcdf1');await seedDemo()});
-  await import(location.pathname.includes('mobile')?'./mobile-DYddoIXG.js?v=c7721c6d89f0':'./desktop-BgHv9pjQ.js?v=ef53826156a9');
+  await import(location.pathname.includes('mobile')?'./mobile-DYddoIXG.js?v=c7721c6d89f0':'./desktop-BgHv9pjQ.js?v=052d00793096');
 }
 start().catch(e=>{document.getElementById('app').textContent='本地账本打开失败。'+e.message});
 

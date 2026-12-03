@@ -65,7 +65,7 @@ window.addEventListener('message',async event=>{
       const data=await json('ocr',{image:await prepareImageForOcr(arg)});
       if(!data.ok)throw Error(data.error||'本地识别失败');
       const parsed=safeParseOcr(data,{accounts:[],categories:[],transactions:[]},todayIso());
-      value={amount:parsed.amount==null?'':(parsed.amount/100).toFixed(2),date:parsed.date,type:parsed.type,note:parsed.merchant,raw:parsed.rawText,warnings:parsed.warnings};
+      value={engine:data.engine,amount:parsed.amount==null?'':(parsed.amount/100).toFixed(2),date:parsed.date,type:parsed.type,note:parsed.merchant,raw:parsed.rawText,warnings:parsed.warnings};
     }else return;
     parent.postMessage({id,value},ledgerOrigin);
   }catch(e){parent.postMessage({id,error:e.message},ledgerOrigin)}

@@ -86,10 +86,15 @@ export async function openInbox(host,{accounts,ns},api){
       }else if(source!=='飞书'){selected=id;filter=posted(r)?'posted':'open';draw();alert.textContent='这张截图已在收件箱中。'}
     }
   }
-  async function recognize(r){
+  async function recognize(r,retry=false){
     if(r.busy)return;r.busy=true;draw();
     try{
-      const parsed=await bridge.request('ocr',r.blob);Object.assign(r,parsed);r.error='';
+      const parsed=await bridge.request('ocr',r.blob);if(retry){
+        if(!r.amount)r.amount=parsed.amount;
+        if(!r.note)r.note=parsed.note;
+        r.raw=parsed.raw;r.warnings=parsed.warnings;r.engine=parsed.engine;
+      }else Object.assign(r,parsed);
+      r.error='';
     }catch(e){r.error=e.message}
     r.busy=false;if(!closed){await save(r);draw()}
   }
@@ -131,7 +136,8 @@ export async function openInbox(host,{accounts,ns},api){
     const body=node('form',null,detail,'ri-form');
     node('h2',posted(r)?'入账记录':'核对这笔账',body);
     if(r.busy){node('p','正在本地识别截图…',body);return}
-    if(r.error){node('p',r.error,body,'ri-alert');button('重新识别',body,()=>recognize(r).catch(report),'ri-outline')}
+    if(r.error)node('p',r.error,body,'ri-alert');
+    if(!posted(r)&&(r.error||!r.amount))button('重新识别金额',body,()=>recognize(r,true).catch(report),'ri-outline');
     if(r.warnings?.length)node('p',r.warnings.join('；'),body,'ri-warn');
     const grid=node('div',null,body,'ri-fields');
     function field(name,prop,type,values){
