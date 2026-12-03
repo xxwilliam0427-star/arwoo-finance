@@ -127,35 +127,50 @@ function viewOverview() {
   const total = totalAssets();
   const goose = gooseStat();
   const poolList = pools().map(p => ({ p: p, total: poolTotal(p.id, t) }));
-  const maxPool = Math.max(1, ...poolList.map(x => Math.abs(x.total)));
   const expenseCats = categoryBreakdown(month, 'expense');
-  const expenseTotal = expenseCats.reduce((s, x) => s + x.value, 0);
+  const expenseTotal = expenseCats.reduce((sum, item) => sum + item.value, 0);
   const assets = assetSeries(12, month);
+  const accountCount = (S.accounts || []).filter(a => !a.archived).length;
 
   return '' +
-  '<section class="overview-heading"><div><div class="eyebrow">YOUR FINANCIAL SPACE</div><h1>每一笔积累，都值得看见<span>✦</span></h1><p>掌握当下的收支，靠近未来的目标。</p></div><span class="date-pill">' + esc(t.replace(/-/g, ' / ')) + '</span></section>' +
-  '<section class="asset-hero"><div class="hero-copy"><span class="hero-kicker"><i></i> 我的总资产</span><div class="hero-amount">' + fmtMoney(total) + '</div><p>所有账户统一统计 · 共用账户只计算一次</p><div class="hero-actions"><button class="btn hero-button" data-act="go" data-tab="accounts">管理我的账户 <span>↗</span></button><button class="hero-link" data-act="go" data-tab="reports">查看资产报表 →</button></div></div><div class="asset-orbit" aria-hidden="true"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core"><span>✦</span></div><span class="orbit-chip chip-one">日常现金</span><span class="orbit-chip chip-two">目标储蓄</span><span class="orbit-chip chip-three">长期投资</span><i class="orbit-dot dot-one"></i><i class="orbit-dot dot-two"></i></div></section>' +
-  '<section class="stat-row">' +
+  '<section class="overview-heading"><div><h1>财务总览</h1><p>账户余额、当月收支和三个资金池。</p></div><span class="date-pill">' + esc(monthLabel(month)) + '</span></section>' +
+  '<section class="stat-row overview-stats" aria-label="财务摘要">' +
+    '<article class="stat stat-total"><div class="stat-label">总资产</div><div class="stat-value">' + fmtMoney(total) + '</div><div class="stat-sub">共用账户只计一次 · ' + accountCount + ' 个账户</div></article>' +
     statCard('本月收入', fmtMoney(ms.income), monthLabel(month), 'good') +
     statCard('本月支出', fmtMoney(ms.expense), monthLabel(month), 'bad') +
-    statCard('本月结余', fmtMoney(ms.net, { sign: ms.net > 0 }), ms.net >= 0 ? '这个月存下来这么多' : '这个月花超了', ms.net >= 0 ? 'good' : 'bad') +
-    statCard('管理中的账户', (S.accounts || []).filter(a => !a.archived).length + '<span class="stat-unit"> 个</span>', '跨池共用，统一管理', 'neutral') +
+    statCard('本月结余', fmtMoney(ms.net, { sign: ms.net > 0 }), '收入减支出', ms.net >= 0 ? 'good' : 'bad') +
   '</section>' +
 
-  '<section class="grid-2">' +
-    '<div class="card">' +
-      '<div class="card-head"><h2>资金的三个方向</h2><button class="btn ghost small" data-act="go" data-tab="accounts">管理账户 ↗</button></div><p class="section-note">日常、目标与未来。共用账户在各池中展示。</p>' +
-      '<ul class="pool-list">' +
-        poolList.map(x =>
-          '<li>' +
-            '<div class="pl-top"><span class="pl-name">' + esc(x.p.name) + '</span><span class="pl-val">' + fmtMoney(x.total) + '</span></div>' +
-            progressBar(Math.abs(x.total) / maxPool, x.p.id === 'cash' ? '#4f7ef7' : x.p.id === 'goal' ? '#f2994a' : '#27ae60') +
-            '<div class="pl-sub">' + esc(x.p.desc) + ' · 占总资产 ' + (total > 0 ? (x.total / total * 100).toFixed(1) : '0.0') + '%</div>' +
-          '</li>'
-        ).join('') +
-      '</ul>' +
-    '</div>' +
+  '<section class="card overview-pools">' +
+    '<div class="card-head"><h2>三个资金池</h2><button class="btn ghost small" data-act="go" data-tab="accounts">管理账户</button></div>' +
+    '<p class="section-note">同一账户可出现在多个池里，池余额不直接相加。</p>' +
+    '<ul class="pool-tiles">' + poolList.map(x =>
+      '<li class="pool-tile pool-tile--' + esc(x.p.id) + '">' +
+        '<div class="pool-tile-label"><span aria-hidden="true"></span>' + esc(x.p.name) + '</div>' +
+        '<strong>' + fmtMoney(x.total) + '</strong><p>' + esc(x.p.desc) + '</p>' +
+      '</li>'
+    ).join('') + '</ul>' +
+  '</section>' +
 
+  '<section class="grid-2 overview-analysis">' +
+    '<div class="card">' +
+      '<div class="card-head"><h2>资产趋势</h2><span class="muted">近 12 个月 · 金鹅池按市值计</span></div>' +
+      lineChart(assets, { color: '#21664e' }) +
+    '</div>' +
+    '<div class="card">' +
+      '<div class="card-head"><h2>本月支出构成</h2><button class="btn ghost small" data-act="go" data-tab="reports">完整报表</button></div>' +
+      (expenseCats.length
+        ? '<div class="donut-wrap">' + donutChart(expenseCats, { centerTitle: '本月支出', centerValue: fmtMoney(expenseTotal), size: 190, drilldown: { month, kind: 'expense' } }) +
+          '<div class="legend-wrap">' + legendList(expenseCats, expenseTotal) + '</div></div>'
+        : '<div class="chart-empty">这个月还没有支出记录</div>') +
+    '</div>' +
+  '</section>' +
+
+  '<section class="grid-2 overview-details">' +
+    '<div class="card">' +
+      '<div class="card-head"><h2>本月流水</h2><button class="btn ghost small" data-act="go" data-tab="ledger">查看流水</button></div>' +
+      recentList(6) +
+    '</div>' +
     '<div class="card">' +
       '<div class="card-head"><h2>长期金鹅池</h2><button class="btn ghost small" data-act="go" data-tab="accounts">看明细</button></div>' +
       '<div class="goose-box">' +
@@ -167,25 +182,6 @@ function viewOverview() {
           '<div><span>账户数</span><b>' + goose.count + ' 个</b></div>' +
         '</div>' +
       '</div>' +
-    '</div>' +
-  '</section>' +
-
-  '<section class="card">' +
-    '<div class="card-head"><h2>资产趋势</h2><span class="muted">近 12 个月 · 金鹅池按市值计</span></div>' +
-    lineChart(assets) +
-  '</section>' +
-
-  '<section class="grid-2">' +
-    '<div class="card">' +
-      '<div class="card-head"><h2>' + monthLabel(month) + ' 支出构成</h2><button class="btn ghost small" data-act="go" data-tab="reports">完整报表</button></div>' +
-      (expenseCats.length
-        ? '<div class="donut-wrap">' + donutChart(expenseCats, { centerTitle: '本月支出', centerValue: fmtMoney(expenseTotal), size: 190, drilldown: { month, kind: 'expense' } }) +
-          '<div class="legend-wrap">' + legendList(expenseCats, expenseTotal) + '</div></div>'
-        : '<div class="chart-empty">这个月还没有支出记录</div>') +
-    '</div>' +
-    '<div class="card">' +
-      '<div class="card-head"><h2>本月流水</h2><button class="btn ghost small" data-act="go" data-tab="ledger">去记账</button></div>' +
-      recentList(6) +
     '</div>' +
   '</section>';
 }
