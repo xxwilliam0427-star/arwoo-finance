@@ -78,3 +78,15 @@ desktop.ini
 !.env.example
 *.pem
 *.key
+
+# Local native edition runtime and user data
+/native/ez/data/
+/native/ez/log/
+/native/ez/storage/
+/native/ez/conf/*.ini
+!/native/ez/conf/ezbookkeeping.ini
+/native/legacy/data/
+/native/legacy/tools/ocr-env/
+*.db
+*.db-shm
+*.db-wal
